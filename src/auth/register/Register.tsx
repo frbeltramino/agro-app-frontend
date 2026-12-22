@@ -36,22 +36,23 @@ export function Register() {
   const { register } = useAuthStore()
 
   const handleSendOtp = async () => {
-    if (!email.trim()) {
+    if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Por favor ingresa tu email o usuario",
+        description: "Ingresa un email válido",
       });
       return;
     }
 
     setIsLoading(true);
-
     try {
-      await createAndSendOtp.mutateAsync({ email });
+      const normalizedEmail = email.trim().toLowerCase();
+      await createAndSendOtp.mutateAsync({ email: normalizedEmail, purpose: "register" });
+      setEmail(normalizedEmail);
       toast({
-        title: "Código enviado",
-        description: "Revisa tu correo electrónico para obtener el código OTP",
+        title: "Código solicitado",
+        description: "Si el email puede registrarse, recibirás un código de verificación",
       });
       setFormState("otp");
     } catch (error: any) {
@@ -102,7 +103,7 @@ export function Register() {
 
     try {
       // 2️⃣ Verificar OTP en backend
-      await verifyOtp({ email, otp });
+      await verifyOtp({ email, otp, purpose: "register" });
 
       // 3️⃣ Registrar usuario y loguearlo automáticamente
       const success = await register({
@@ -111,6 +112,7 @@ export function Register() {
         name,
         roles: ["admin"], // o los roles que correspondan
         status: true,     // o false según tu lógica
+        otp,
       });
 
       if (!success) {
@@ -183,7 +185,7 @@ export function Register() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={isLoading}
-                  className="bg-white text-black placeholder:text-gray-500 border-gray-300"
+                  className="bg-white text-white placeholder:text-gray-500 border-gray-300"
                 />
               </div>
               <Button

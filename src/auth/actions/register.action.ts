@@ -2,7 +2,7 @@ import { agroApi } from "@/api/agroApi";
 import type { AuthResponse } from "../interfaces/auth.response";
 
 
-export const registerAction = async (email: string, password: string, name: string, roles: string[], status: boolean): Promise<AuthResponse> => {
+export const registerAction = async (email: string, password: string, name: string, roles: string[], status: boolean, otp: string): Promise<AuthResponse> => {
 
   try {
 
@@ -11,7 +11,8 @@ export const registerAction = async (email: string, password: string, name: stri
       password,
       name,
       roles: roles,
-      status: status
+      status: status,
+      otp,
     });
 
     return data

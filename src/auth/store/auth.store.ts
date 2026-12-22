@@ -16,6 +16,7 @@ interface RegisterOptions {
   name: string;
   roles: string[];
   status: boolean;
+  otp: string;
 }
 
 
@@ -93,15 +94,18 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
     }
   },
 
-  register: async ({ email, password, name, roles, status }: RegisterOptions) => {
+  register: async ({ email, password, name, roles, status, otp }: RegisterOptions) => {
     try {
-      const data = await registerAction(email, password, name, roles, status);
+      const data = await registerAction(email, password, name, roles, status, otp);
 
       if (!data?.user) {
         console.warn("Usuario creado pero no se devolvió información del usuario");
         return true;
       }
 
+      localStorage.setItem("isAuthenticated", "true");
+      localStorage.setItem("token", data.token);
+      set({ user: data.user, token: data.token, isAuthenticated: "authenticated" });
       return true;
     } catch (error) {
       console.error("Error al registrar usuario:", error);

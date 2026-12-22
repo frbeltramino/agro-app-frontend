@@ -20,6 +20,8 @@ import { TasksAndSupplies } from "./admin/pages/tasksAndSupplies/page/TasksAndSu
 import { Lots } from "./admin/pages/lots/page/Lots";
 import Stock from "./admin/pages/stock/page/Stock";
 import { VariableExpenses } from "./admin/pages/variableExpenses/page/VariableExpenses";
+import { Register } from "./auth/register/Register";
+import { ForgotPassword } from "./auth/forgot-password/ForgotPassword";
 
 const queryClient = new QueryClient();
 
@@ -83,6 +85,8 @@ export const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/auth/login" element={<Login />} />
+          <Route path="/auth/register" element={<Register />} />
+          <Route path="/auth/forgot-password" element={<ForgotPassword />} />
           <Route
             path="/admin/dashboard"
             element={
