@@ -8,7 +8,7 @@ export const useOtp = () => {
       console.log("Código enviado");
     },
     onError: (error: any) => {
-      console.log(error)
+      console.error("Error de envío OTP:", error.response?.data ?? error);
     }
   });
 
