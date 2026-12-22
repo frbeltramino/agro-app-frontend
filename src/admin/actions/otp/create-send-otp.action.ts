@@ -1,9 +1,12 @@
 import { agroApi } from "@/api/agroApi";
 
-interface props {
+export type OtpPurpose = "register" | "password_reset";
+
+interface CreateAndSendOtpPayload {
   email: string;
+  purpose: OtpPurpose;
 }
 
-export const createAndSendOtpAction = async (data: props) => {
+export const createAndSendOtpAction = async (data: CreateAndSendOtpPayload) => {
   return agroApi.post(`/email/send-otp`, data);
 };

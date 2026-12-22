@@ -111,6 +111,12 @@ export const Crops = () => {
     setIsDeleteOpen(false)
   };
 
+  const getPendingCrops = () => {
+    //voy a contar la canitdad de filteredCrops que no tengan rendimiento final
+    const pendingCrops = filteredCrops.filter((crop: Crop) => !crop.real_yield);
+    return pendingCrops.length;
+  }
+
   return (
     <div className="container mx-auto p-6 space-y-6">
       <Breadcrumbs
@@ -146,7 +152,7 @@ export const Crops = () => {
             />
             <StatCard
               title="En Crecimiento"
-              value={filteredCrops.length}
+              value={getPendingCrops()}
               icon={<LeafyGreen className="h-4 w-4 text-muted-foreground" />}
             />
 
@@ -212,7 +218,7 @@ export const Crops = () => {
                               <TableHead>Cultivo</TableHead>
                               <TableHead className="hidden sm:table-cell">Variedad</TableHead>
                               <TableHead>Fecha Siembra</TableHead>
-                              <TableHead className="hidden md:table-cell">Fecha estimada de cosecha</TableHead>
+                              <TableHead className="hidden md:table-cell">Fecha de cosecha</TableHead>
                               <TableHead>Rendimiento final (tn)</TableHead>
                               <TableHead className="text-right">Acciones</TableHead>
                             </TableRow>

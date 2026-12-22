@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -148,6 +148,24 @@ export const Login = () => {
             >
               {isPostingDemo ? "Ingresando..." : "Probar Demo"}
             </Button>
+          </div>
+
+          <div className="mt-6 flex flex-col items-center gap-3 text-sm">
+            <p className="text-white/70">
+              ¿No tienes perfil?{" "}
+              <Link
+                to="/auth/register"
+                className="font-semibold text-[#f05a5a] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f05a5a]"
+              >
+                Regístrate
+              </Link>
+            </p>
+            <Link
+              to="/auth/forgot-password"
+              className="text-white/70 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f05a5a]"
+            >
+              ¿Olvidaste tu contraseña? Recupérala
+            </Link>
           </div>
         </CardContent>
       </Card>
