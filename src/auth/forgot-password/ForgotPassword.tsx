@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,7 @@ import { resetPasswordWithOtpAction } from "@/auth/actions/resetPasswordWithOtp.
 type RecoveryStep = "email" | "otp" | "password";
 
 export const ForgotPassword = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [password, setPassword] = useState("");
@@ -38,7 +39,7 @@ export const ForgotPassword = () => {
       setStep("otp");
       toast.success("Si el email es válido, recibirás un código");
     } catch (error: any) {
-      toast.error(error.response?.data?.message || "No se pudo solicitar el código");
+      toast.error(error.response?.data?.detail || error.response?.data?.message || "No se pudo solicitar el código");
     }
   };
 
@@ -70,10 +71,7 @@ export const ForgotPassword = () => {
     try {
       const message = await resetPasswordWithOtpAction(email, password);
       toast.success(message);
-      setStep("email");
-      setOtp("");
-      setPassword("");
-      setConfirmPassword("");
+      navigate("/auth/login", { replace: true });
     } catch (error: any) {
       toast.error(error.response?.data?.message || "No se pudo actualizar la contraseña");
     } finally {

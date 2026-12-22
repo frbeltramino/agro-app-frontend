@@ -58,7 +58,7 @@ export function Register() {
     } catch (error: any) {
       // Opcional: si quieres asegurar que siempre se muestre algo
       const message =
-        error?.response?.data?.message || error?.message || "No se pudo enviar el código";
+        error?.response?.data?.detail || error?.response?.data?.message || error?.message || "No se pudo enviar el código";
       toast({
         variant: "destructive",
         title: "Error",
