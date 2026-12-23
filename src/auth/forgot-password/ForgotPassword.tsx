@@ -166,7 +166,13 @@ export const ForgotPassword = () => {
               <Button type="button" onClick={handleVerifyOtp} disabled={isBusy} className="w-full bg-[#d92727] text-white">
                 {isVerifying ? "Verificando…" : "Verificar código"}
               </Button>
-              <Button type="button" variant="outline" onClick={() => setStep("email")} disabled={isBusy} className="w-full">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setStep("email")}
+                disabled={isBusy}
+                className="w-full border-white/30 bg-white text-black hover:bg-gray-100 hover:text-black"
+              >
                 Cambiar email
               </Button>
             </div>
